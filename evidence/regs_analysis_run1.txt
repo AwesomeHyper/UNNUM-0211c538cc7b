@@ -1,0 +1,105 @@
+===== perf_regs_probe_run1.log =====
+logs: /data/user/0/cc.codroid/files/home/workspace/cve-2026-98937/logs/perf_regs_probe_run1.log
+slide: 0x2556a00000  samples: 400
+
+IP (PC at PMI):
+  ffffffe5d6ac10bc x400  -> kernel image (text/data): local_daif_restore+0xc
+
+Registers (kernel-range values only):
+  x8: 7 unique value(s), 400 occurrences
+    ffffff8bed7cc1b8 x352  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7641b8 x20  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7981b8 x13  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7301b8 x11  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed6c81b8 x2  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed6601b8 x1  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed6fc1b8 x1  -> linear-map (direct map: slab/task_struct/percpu)
+  x10: 1 unique value(s), 400 occurrences
+    ffffffe5d7d698c4 x400  -> kernel image (text/data): el0t_64_sync_handler+0x7c
+  x18: 1 unique value(s), 400 occurrences
+    ffffffe5d90fe240 x400  -> kernel image (text/data): init_shadow_call_stack+0x0
+  x19: 1 unique value(s), 400 occurrences
+    ffffffc0e2a4bec0 x400  -> vmalloc region (vmap stack / module / other)
+  x20: 1 unique value(s), 400 occurrences
+    ffffff8a7aa16680 x400  -> linear-map (direct map: slab/task_struct/percpu)
+  x28: 1 unique value(s), 400 occurrences
+    ffffff8a7aa16680 x400  -> linear-map (direct map: slab/task_struct/percpu)
+  x29: 1 unique value(s), 400 occurrences
+    ffffffc0e2a4be90 x400  -> vmalloc region (vmap stack / module / other)
+  x30: 1 unique value(s), 400 occurrences
+    ffffffe5d7d699ac x400  -> kernel image (text/data): el0_svc+0x34
+  x31: 1 unique value(s), 400 occurrences
+    ffffffc0e2a4be90 x400  -> vmalloc region (vmap stack / module / other)
+
+===== perf_regs_ops_getpid_run1.log =====
+logs: /data/user/0/cc.codroid/files/home/workspace/cve-2026-98937/logs/perf_regs_ops_getpid_run1.log
+slide: 0x2556a00000  samples: 300
+
+IP (PC at PMI):
+  ffffffe5d6ac10bc x300  -> kernel image (text/data): local_daif_restore+0xc
+
+Registers (kernel-range values only):
+  x8: 5 unique value(s), 300 occurrences
+    ffffff8bed7cc1b8 x136  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7981b8 x90  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7301b8 x39  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed6fc1b8 x31  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7641b8 x4  -> linear-map (direct map: slab/task_struct/percpu)
+  x10: 1 unique value(s), 300 occurrences
+    ffffffe5d7d698c4 x300  -> kernel image (text/data): el0t_64_sync_handler+0x7c
+  x18: 1 unique value(s), 300 occurrences
+    ffffffe5d90fe240 x300  -> kernel image (text/data): init_shadow_call_stack+0x0
+  x19: 1 unique value(s), 300 occurrences
+    ffffffc0ea2bbec0 x300  -> vmalloc region (vmap stack / module / other)
+  x20: 1 unique value(s), 300 occurrences
+    ffffff80a8139480 x300  -> linear-map (direct map: slab/task_struct/percpu)
+  x28: 1 unique value(s), 300 occurrences
+    ffffff80a8139480 x300  -> linear-map (direct map: slab/task_struct/percpu)
+  x29: 1 unique value(s), 300 occurrences
+    ffffffc0ea2bbe90 x300  -> vmalloc region (vmap stack / module / other)
+  x30: 1 unique value(s), 300 occurrences
+    ffffffe5d7d699ac x300  -> kernel image (text/data): el0_svc+0x34
+  x31: 1 unique value(s), 300 occurrences
+    ffffffc0ea2bbe90 x300  -> vmalloc region (vmap stack / module / other)
+
+===== perf_regs_ops_setsockopt_run1.log =====
+logs: /data/user/0/cc.codroid/files/home/workspace/cve-2026-98937/logs/perf_regs_ops_setsockopt_run1.log
+slide: 0x2556a00000  samples: 299
+
+IP (PC at PMI):
+  ffffffe5d6ac10bc x299  -> kernel image (text/data): local_daif_restore+0xc
+  000000723f92bb00 x4  -> user/other
+  000000723f8b9400 x3  -> user/other
+  000000723f92bb08 x2  -> user/other
+  0000007241462310 x1  -> user/other
+  000000723f8aa840 x1  -> user/other
+  000000723f8b9500 x1  -> user/other
+  000000723f8b9498 x1  -> user/other
+  000000723f91e31c x1  -> user/other
+  00000062aa9b8ed0 x1  -> user/other
+
+Registers (kernel-range values only):
+  x5: 1 unique value(s), 1 occurrences
+    ffffffe2d0ed64b0 x1  -> vmalloc region (vmap stack / module / other)
+  x8: 4 unique value(s), 299 occurrences
+    ffffff8bed7cc1b8 x269  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7301b8 x18  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed7641b8 x8  -> linear-map (direct map: slab/task_struct/percpu)
+    ffffff8bed6fc1b8 x4  -> linear-map (direct map: slab/task_struct/percpu)
+  x10: 2 unique value(s), 311 occurrences
+    ffffffe5d7d698c4 x299  -> kernel image (text/data): el0t_64_sync_handler+0x7c
+    ffffffe2d0ed64ac x12  -> vmalloc region (vmap stack / module / other)
+  x18: 1 unique value(s), 299 occurrences
+    ffffffe5d90fe240 x299  -> kernel image (text/data): init_shadow_call_stack+0x0
+  x19: 1 unique value(s), 299 occurrences
+    ffffffc08ffe3ec0 x299  -> vmalloc region (vmap stack / module / other)
+  x20: 1 unique value(s), 299 occurrences
+    ffffff8912421480 x299  -> linear-map (direct map: slab/task_struct/percpu)
+  x28: 1 unique value(s), 299 occurrences
+    ffffff8912421480 x299  -> linear-map (direct map: slab/task_struct/percpu)
+  x29: 1 unique value(s), 299 occurrences
+    ffffffc08ffe3e90 x299  -> vmalloc region (vmap stack / module / other)
+  x30: 1 unique value(s), 299 occurrences
+    ffffffe5d7d699ac x299  -> kernel image (text/data): el0_svc+0x34
+  x31: 1 unique value(s), 299 occurrences
+    ffffffc08ffe3e90 x299  -> vmalloc region (vmap stack / module / other)

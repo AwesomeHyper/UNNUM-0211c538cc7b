@@ -1,0 +1,22 @@
+FAST0211 period=200000 tries=321 samples=1 slide=0x1db4000000 current=0xffffff8bb09d6680 pt_regs=0xffffffc0e7e03ec0 kstack=0xffffffc0e7e03e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=1122
+FAST0211 period=20000 tries=30 samples=1 slide=0x1db4000000 current=0xffffff8ad440a900 pt_regs=0xffffffc0e7e03ec0 kstack=0xffffffc0e7e03e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=119
+FAST0211 period=5000 tries=6 samples=1 slide=0x1db4000000 current=0xffffff896a9a6680 pt_regs=0xffffffc0e7b03ec0 kstack=0xffffffc0e7b03e90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=65
+FAST0211 period=2000 tries=1 samples=1 slide=0x1db4000000 current=0xffffff896a9a2900 pt_regs=0xffffffc0e95e3ec0 kstack=0xffffffc0e95e3e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=61
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896a9a1480 pt_regs=0xffffffc0a1293ec0 kstack=0xffffffc0a1293e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=47
+FAST0211 period=500 tries=0 samples=1 slide=0x1db4000000 current=0xffffff88fc548000 pt_regs=0xffffffc0a4b13ec0 kstack=0xffffffc0a4b13e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=62
+--- reliability 1000
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff8a1f50d200 pt_regs=0xffffffc0aff03ec0 kstack=0xffffffc0aff03e90 percpu_x8=0xffffff8bed6601b8 pc=0xffffffde340c10bc latency_us=74
+FAST0211 period=1000 tries=1 samples=1 slide=0x1db4000000 current=0xffffff80d721a900 pt_regs=0xffffffc0afe93ec0 kstack=0xffffffc0afe93e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=71
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896a9a3d80 pt_regs=0xffffffc08ff43ec0 kstack=0xffffffc08ff43e90 percpu_x8=0xffffff8bed6c81b8 pc=0xffffffde340c10bc latency_us=53
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896a9a1480 pt_regs=0xffffffc08b373ec0 kstack=0xffffffc08b373e90 percpu_x8=0xffffff8bed7641b8 pc=0xffffffde340c10bc latency_us=59
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff8a1f50e680 pt_regs=0xffffffc08ff43ec0 kstack=0xffffffc08ff43e90 percpu_x8=0xffffff8bed6941b8 pc=0xffffffde340c10bc latency_us=59
+FAST0211 period=1000 tries=1 samples=1 slide=0x1db4000000 current=0xffffff8ad440a900 pt_regs=0xffffffc0e7e03ec0 kstack=0xffffffc0e7e03e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=68
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff8ad440e680 pt_regs=0xffffffc0e7e03ec0 kstack=0xffffffc0e7e03e90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=60
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896be09480 pt_regs=0xffffffc0e95e3ec0 kstack=0xffffffc0e95e3e90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=49
+FAST0211 period=1000 tries=1 samples=3 slide=0x1db4000000 current=0xffffff80d721a900 pt_regs=0xffffffc0e7e03ec0 kstack=0xffffffc0e7e03e90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=60
+FAST0211 period=1000 tries=1 samples=1 slide=0x1db4000000 current=0xffffff8939da2900 pt_regs=0xffffffc0e95e3ec0 kstack=0xffffffc0e95e3e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=56
+FAST0211 period=1000 tries=1 samples=1 slide=0x1db4000000 current=0xffffff896a9a2900 pt_regs=0xffffffc08b373ec0 kstack=0xffffffc08b373e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=52
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896a9a1480 pt_regs=0xffffffc089353ec0 kstack=0xffffffc089353e90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=52
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff896a9a3d80 pt_regs=0xffffffc088e93ec0 kstack=0xffffffc088e93e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=64
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff894aadd200 pt_regs=0xffffffc087fa3ec0 kstack=0xffffffc087fa3e90 percpu_x8=0xffffff8bed6fc1b8 pc=0xffffffde340c10bc latency_us=56
+FAST0211 period=1000 tries=0 samples=1 slide=0x1db4000000 current=0xffffff894aad8000 pt_regs=0xffffffc087f0bec0 kstack=0xffffffc087f0be90 percpu_x8=0xffffff8bed7301b8 pc=0xffffffde340c10bc latency_us=56
