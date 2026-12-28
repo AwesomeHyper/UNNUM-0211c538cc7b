@@ -1,0 +1,19 @@
+=== exitu
+SKID_KERN site=exitu latency_us=310 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+SKID_KERN site=exitu latency_us=929 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+SKID_KERN site=exitu latency_us=1005 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+SKID_KERN site=exitu latency_us=1077 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+SKID_KERN site=exitu latency_us=1130 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+SKID_KERN site=exitu latency_us=1185 slide=0x18d4600000 current=0xffffff888897e680 pt_regs=0xffffffc0aff2bec0 kstack=0xffffffc0aff2be30 init_shadow_call_stack=0xffffffd956cfe240 x10=0xffffff809d988000
+=== softirq
+SKID_KERN site=softirq latency_us=866412 slide=0x18d4600000 tpidr_el1=0xffffffb2969fe000 per_cpu_base=0xffffff8bed694000 current=0xffffff8bd1f55200 irq_stack=0xffffffc08000bf80 irq_stack_frame=0xffffffc08000bf90 active_softirqs=0xffffffd956c99a38 softirq_vec=0xffffffd956ce70c0 irq_stat=0xffffffd956cbe0c0 current_plus_0x1280=0xffffff8bd1f56480
+  derived_percpu: runqueues=0xffffff8bed6bcdc0 cpu_irqtime=0xffffff8bed698028 ksoftirqd=0xffffff8bed697a08 irq_stack_ptr=0xffffff8bed694178 (per_cpu_base + symbol offset)
+SKID_KERN_DONE site=softirq period=500 iters=16448 sleep_ns=2000
+=== preempt
+SKID_KERN site=preempt latency_us=7623342 slide=0x18d4600000 current=0xffffff88eeecd200 pt_regs=0xffffffc0d41c3d50 kstack=0xffffffc0d41c3cb0 x10=0xffffff809d986680 x22=0xffffffd9546c10bc
+  x14=0xffffff80a6e373e0 x18=0xffffffd956cfe240 x28=0xffffff88eeecd200
+SKID_KERN_DONE site=preempt period=500 iters=183168 sleep_ns=2000
+=== preempt(init_task)
+SKID_KERN site=preempt latency_us=1827051 slide=0x18d4600000 current=0xffffff8be2c1e680 pt_regs=0xffffffc0e57a3d50 kstack=0xffffffc0e57a3cb0 x10=0xffffffd956cff240(init_task) x22=0xffffffd9546c10bc
+  x14=0xffffff80a6e373e0 x18=0xffffffd956cfe240 x28=0xffffff8be2c1e680
+SKID_KERN_DONE site=preempt period=500 iters=114368 sleep_ns=2000

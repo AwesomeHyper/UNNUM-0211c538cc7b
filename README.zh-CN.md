@@ -21,7 +21,7 @@ linux-cve-announce、Ubuntu tracker 与本地 11k 条 CVE-2026 库均无对应�
 | 结果 | slide、`current` task_struct、`&pt_regs`、内核栈、per-CPU 基址 |
 | 修复 | 上游 `166f10836a653dfa280d4335603b52f685b8b1ef`；stable 6.18.61 `0211c538cc7b74c96307619cae3c4f5464f04d85` |
 | 设备状态 | 未修（基线 `5489049a8442`；ACK head `18603c54c766` 2026-12-15 未包含） |
-| 限制 | skid 只落在 `el0_svc` 入口（`local_daif_restore+0xc`），无 syscall 体内寄存器 |
+| 限制 | 基础原语只落在 `el0_svc` 入口（`local_daif_restore+0xc`）；扩展投递点见 [`docs/extensions/skid-delivery-sites.zh-CN.md`](docs/extensions/skid-delivery-sites.zh-CN.md) |
 
 ## 根因
 
@@ -46,7 +46,7 @@ linux-cve-announce、Ubuntu tracker 与本地 11k 条 CVE-2026 库均无对应�
 | x19 | `&pt_regs` | vmap 内核栈地址，每任务固定 |
 | x20 / x28 | `current` task_struct | slab/linear map 指针 |
 | x29 / x31 | `pt_regs - 0x30` | 内核栈帧（`el0_svc` SP） |
-| x8 | `this_cpu_vector+0x1b8+per_cpu_offset` | per-CPU 基址（`this_cpu_vector` link `0xffffffc082696000`）；7 个值，步长 0x34000 |
+| x8 | `fpsimd_last_state+per_cpu_offset`（`__per_cpu_start`+0x1b8） | per-CPU 指针；`x8 - 0x1b8` 为 per-CPU 基址；7 个值，步长 0x34000 |
 | 其它 | 0 或非内核 | 入口清零 x0..x29，调用前 `mov x0, xzr` |
 
 ## 探针与速度
@@ -72,6 +72,8 @@ PYB110 `g5489049a8442` 实测（boot_id `85bbeb45-…`）：
 
 ## 扩展用途
 
+- **扩展投递点**：13 个 EL0 sync 异常 handler 与 3 个内核态开中断点，附快速探针与
+  设备证据——见 [`docs/extensions/skid-delivery-sites.zh-CN.md`](docs/extensions/skid-delivery-sites.zh-CN.md)。
 - **KASLR slide**：由 PC/x10/x30/x18 得出（与 CVE-2026-98937 同一 slide）。
 - **`&pt_regs` + slide**：CVE-2026-143466 `pt_regs` fake-sk_buff 写路线所需的两个
   地址（见该仓库 `docs/PTREGS-FAKE-SKB.zh.md`）。
@@ -97,9 +99,12 @@ adb shell /data/local/tmp/probe_0211_fast 1000 4000
 
 ```
 tools/probe_0211_fast.c    快速寄存器/IP 泄露探针
+tools/probe_skid_exc_fast.c 13 个 EL0 异常路径站点快速探针
+tools/probe_skid_kern_fast.c 3 个内核态开中断点探针
 tools/build.sh             构建脚本
 device/pyb110-g5489049/    验证构建的 config 与链接期 ksyms
 docs/analysis.md           机制、反汇编、泄露表、扩展用途
+docs/extensions/           扩展投递点说明与分析
 docs/release-notes.md      快照说明
 evidence/                  原始 perf_regs 日志、归类、快速基准、99163 组合日志
 ```

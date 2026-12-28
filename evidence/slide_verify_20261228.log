@@ -1,0 +1,2 @@
+-rwxr-xr-x 1 shell shell 10888 2026-12-27 22:25 /data/local/tmp/probe_146299_oracle
+SCAN lo=0xf8fe00000 hi=0x2eafa00000 slide=0x18d4600000 queries=994 latency_us=9991

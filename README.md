@@ -23,7 +23,7 @@ for it on 2026-12-27.
 | Result | slide, `current` task_struct, `&pt_regs`, kernel stack, per-CPU base |
 | Fix | upstream `166f10836a653dfa280d4335603b52f685b8b1ef`; stable 6.18.61 `0211c538cc7b74c96307619cae3c4f5464f04d85` |
 | Device status | unpatched (baseline `5489049a8442`; ACK head `18603c54c766` 2026-12-15 does not contain the fix) |
-| Limits | skid lands only at `el0_svc` entry (`local_daif_restore+0xc`); no syscall-body registers |
+| Limits | base primitive lands only at `el0_svc` entry (`local_daif_restore+0xc`); extended delivery sites are documented in [`docs/extensions/skid-delivery-sites.md`](docs/extensions/skid-delivery-sites.md) |
 
 ## Root cause
 
@@ -50,7 +50,7 @@ The fix drops `PERF_SAMPLE_IP` (returns 0) and `PERF_SAMPLE_REGS_INTR`
 | x19 | `&pt_regs` | vmap stack address, per task |
 | x20 / x28 | `current` task_struct | slab/direct-map pointer |
 | x29 / x31 | `pt_regs - 0x30` | kernel stack frame (`el0_svc` SP) |
-| x8 | `this_cpu_vector+0x1b8+per_cpu_offset` | per-CPU base (`this_cpu_vector` link `0xffffffc082696000`); 7 distinct values with 0x34000 stride |
+| x8 | `fpsimd_last_state+per_cpu_offset` (`__per_cpu_start`+0x1b8) | per-CPU pointer; `x8 - 0x1b8` is the per-CPU base; 7 distinct values with 0x34000 stride |
 | other | 0 or non-kernel | entry zeroes x0..x29; `mov x0, xzr` before the call |
 
 ## Probe and speed
@@ -76,6 +76,9 @@ read its `task_struct.comm` through CVE-2026-99163.
 
 ## Extended uses
 
+- **Extended delivery sites**: 13 EL0 sync exception handlers and 3 kernel
+  unmask points, with fast probes and evidence — see
+  [`docs/extensions/skid-delivery-sites.md`](docs/extensions/skid-delivery-sites.md).
 - **KASLR slide**: from PC/x10/x30/x18 (same 2 MiB slide as CVE-2026-98937).
 - **`&pt_regs` + slide**: the two addresses required by the CVE-2026-143466
   `pt_regs` fake-sk_buff write route (`docs/PTREGS-FAKE-SKB.zh.md` there).
@@ -102,9 +105,12 @@ adb shell /data/local/tmp/probe_0211_fast 1000 4000
 
 ```
 tools/probe_0211_fast.c    fast register/IP leak probe
+tools/probe_skid_exc_fast.c  fast probe for the 13 EL0 exception-path sites
+tools/probe_skid_kern_fast.c probe for the 3 kernel unmask sites
 tools/build.sh             native helper build
 device/pyb110-g5489049/    config + link-time ksyms of the verified build
 docs/analysis.md           mechanism, disassembly, leak table, extensions
+docs/extensions/           extension notes, analysis, and delivery-site table
 docs/release-notes.md      snapshot notes
 evidence/                  raw perf_regs logs, analysis, fast bench, 99163 combo
 ```
