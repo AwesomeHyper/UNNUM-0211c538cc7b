@@ -29,7 +29,7 @@
 0x…9994 bl   mte_disable_tco_entry
 0x…9998 bl   sme_enter_from_user_mode
 0x…999c bl   cortex_a76_erratum_1463225_svc_handler
-0x…99a0 bl   fpsimd_syscall_enter   ; 慢路径 x8 = this_cpu_vector+0x1b8+per_cpu_offset
+0x…99a0 bl   fpsimd_syscall_enter   ; 慢路径 x8 = fpsimd_last_state+per_cpu_offset
 0x…99a4 mov  x0, xzr
 0x…99a8 bl   local_daif_restore     ; 开中断，PMI 在 +0xc 的 ret 上落地
 0x…99ac mov  x0, x19               ; x30 = el0_svc+0x34
@@ -60,8 +60,8 @@
 | x29 / SP | `0xffffffc0e7e03e90` = x19 - 0x30 | 内核栈 |
 | x8 | `0xffffff8bed6fc1b8` 等 7 个值 | per-CPU 基址 |
 
-x8 的 7 个值相差 0x34000 的整数倍（per-CPU unit 步长）；`this_cpu_vector` 位于
-`__per_cpu_start`（link `0xffffffc082696000`），故
+x8 的 7 个值相差 0x34000 的整数倍（per-CPU unit 步长）；`x8` 指向 per-CPU
+`fpsimd_last_state`（`__per_cpu_start` link `0xffffffc082696000` + 0x1b8），故
 `per_cpu_offset = x8 - 0x1b8 - 0xffffffc082696000`。
 
 ## 3. 探针与基准
@@ -89,7 +89,8 @@ x8 的 7 个值相差 0x34000 的整数倍（per-CPU unit 步长）；`this_cpu_
 
 ## 5. 限制
 
-- skid 只在 `el0_svc` 入口开中断点；任务进入 syscall 体后不再计数，因此不能观测
+- 基础投递点只在 `el0_svc` 入口开中断点（扩展投递点见
+  `docs/extensions/skid-delivery-sites-analysis.md`）；任务进入 syscall 体后不再计数，因此不能观测
   冻结在 `futex_hash` 等深内核位置的任务（不能作 CVE-2026-52973 的 guard oracle）。
 - 需要 Shell 域（app `perf_event_open` EACCES）。
 - 修复（6.18.61）之后 `exclude_kernel=1` 的 IP/REGS_INTR 被丢弃；98937 是独立

@@ -35,11 +35,14 @@ skid mechanism also lands at:
 A `cycles` event with `exclude_kernel=1` counts EL0 cycles only; when the
 overflow lands just before an EL0 sync exception, the PMI is delivered at the
 handler's `local_daif_restore(DAIF_PROCCTX)`: sample
-`IP = local_daif_restore+0xc` (link `0xffffffc0800c10bc`), `x30 = handler+0x34`.
+`IP = local_daif_restore+0xc` (link `0xffffffc0800c10bc`). `x30` is each
+handler's return address after `bl local_daif_restore`: `handler+0x34` for
+most thunk-routed sites, but `el0_da+0x38`, `el0_ia+0x5c`, `el0_pc+0x6c`,
+`el0_watchpt+0x50` and `el0_breakpt+0x74`.
 
-| Mode | Trigger | Handler (x30=handler+0x34) | Extra leaked registers |
+| Mode | Trigger | Handler (x30 link) | Extra leaked registers |
 |---|---|---|---|
-| `svc` | `getpid` loop | `el0_svc` (`…99ac`) | x8=`this_cpu_vector+0x1b8+per_cpu_offset` (per-CPU storage pointer); x10=thunk `+0x7c` |
+| `svc` | `getpid` loop | `el0_svc` (`…99ac`) | x8=`fpsimd_last_state+per_cpu_offset` (per_cpu_start+0x1b8); x10=thunk `+0x7c` |
 | `da` | user page fault | `el0_da` (`…9a48`) | x20=ESR (`0x92000046`), x21=FAR (user VA), x22=`current` |
 | `ia` | jump to PROT_NONE page | `el0_ia` (`…9af8`) | x21=ESR (`0x82000007`), x22=FAR (user VA), x20=`current` |
 | `undef` | `.inst 0` | `el0_undef` (`…9fd8`) | x9=jump table `0xffffffc081a5b544`, x10=thunk `+0x70`, x21=`current` |
@@ -50,14 +53,15 @@ handler's `local_daif_restore(DAIF_PROCCTX)`: sample
 | `pc` | `br` to addr+2 | `el0_pc` (`…9f14`) | x10=thunk `+0xa0`, x20=`current` (x9 clobbered) |
 | `wp` | user write watchpoint | `el0_watchpt` (`…a3dc`) | x3=`&pt_regs`, x8=`current`, x10=`write_wb_reg+0x280` (text), x22=`current` |
 | `bp` | user execute breakpoint | `el0_breakpt` (`…a218`) | x3=`&pt_regs`, x8=`current`, x10=`write_wb_reg+0x10c` (text), x20=`current` |
-| `sve` | `ptrue` after `nanosleep` clears TIF_SVE | `el0_sve_acc` (`…9c44`) | x9=jump table, x10=thunk `+0x58`, x21=`current` |
+| `sve` | `ptrue` after futex ping-pong clears TIF_SVE | `el0_sve_acc` (`…9c44`) | x9=jump table, x10=thunk `+0x58`, x21=`current` |
 | `sme` | `smstart` in a forked child (TIF_SME cleared) | `el0_sme_acc` (`…9cc8`) | x9=jump table, x10=thunk `+0x124`, x21=`current` |
 
 **Common set** (all EL0 sync sites): x18=`init_shadow_call_stack+slide`
 (`0xffffffd956cfe240`; `CONFIG_DYNAMIC_SCS=y` but dynamic SCS is off on this
 device), x19=`&pt_regs` (vmalloc kernel stack), `current` (one or two of
 x20/x21/x22/x28, linear-map slab pointer), x29/sp=kernel stack pointer,
-x30=handler+0x34. Most sites keep x9 (EL0 sync jump table base
+x30 is the handler-specific return address (mostly `handler+0x34`; see table).
+Most sites keep x9 (EL0 sync jump table base
 `0xffffffc081a5b544`, .rodata) and x10 (thunk, text).
 
 `wp`/`bp` also produce `el0_softstp+0x6c` samples (x30=`0xffffffc08136a300`) with

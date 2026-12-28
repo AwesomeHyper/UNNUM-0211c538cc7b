@@ -46,7 +46,7 @@ linux-cve-announce、Ubuntu tracker 与本地 11k 条 CVE-2026 库均无对应�
 | x19 | `&pt_regs` | vmap 内核栈地址，每任务固定 |
 | x20 / x28 | `current` task_struct | slab/linear map 指针 |
 | x29 / x31 | `pt_regs - 0x30` | 内核栈帧（`el0_svc` SP） |
-| x8 | `this_cpu_vector+0x1b8+per_cpu_offset` | per-CPU 基址（`this_cpu_vector` link `0xffffffc082696000`）；7 个值，步长 0x34000 |
+| x8 | `fpsimd_last_state+per_cpu_offset`（`__per_cpu_start`+0x1b8） | per-CPU 指针；`x8 - 0x1b8` 为 per-CPU 基址；7 个值，步长 0x34000 |
 | 其它 | 0 或非内核 | 入口清零 x0..x29，调用前 `mov x0, xzr` |
 
 ## 探针与速度

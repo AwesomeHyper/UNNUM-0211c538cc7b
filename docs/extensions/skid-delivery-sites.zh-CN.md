@@ -30,11 +30,14 @@ UNNUM-0211c538cc7b（perf 硬件 skid 内核寄存器/IP 泄露）的扩展说�
 
 `cycles` 事件 `exclude_kernel=1` 在 EL0 计数；溢出落在即将陷入内核的用户指令前时，
 PMI 在 handler 的 `local_daif_restore(DAIF_PROCCTX)` 处交付：样本
-`IP = local_daif_restore+0xc`（link `0xffffffc0800c10bc`），`x30 = handler+0x34`。
+`IP = local_daif_restore+0xc`（link `0xffffffc0800c10bc`）。`x30` 是各 handler
+执行 `bl local_daif_restore` 后的返回地址：多数 thunk 路径为 `handler+0x34`，
+但 `el0_da`/`el0_ia`/`el0_pc`/`el0_watchpt`/`el0_breakpt` 分别为
+`+0x38`/`+0x5c`/`+0x6c`/`+0x50`/`+0x74`。
 
-| 模式 | 触发 | handler（x30=handler+0x34） | 额外泄露寄存器（除通用集合外） |
+| 模式 | 触发 | handler（x30 link） | 额外泄露寄存器（除通用集合外） |
 |---|---|---|---|
-| `svc` | `getpid` 循环 | `el0_svc`（`…99ac`） | x8=`this_cpu_vector+0x1b8+per_cpu_offset`（per-CPU 存储指针）；x10=thunk `+0x7c` |
+| `svc` | `getpid` 循环 | `el0_svc`（`…99ac`） | x8=`fpsimd_last_state+per_cpu_offset`（per_cpu_start+0x1b8）；x10=thunk `+0x7c` |
 | `da` | 用户态缺页 | `el0_da`（`…9a48`） | x20=ESR（如 `0x92000046`）、x21=FAR（用户地址）、x22=`current` |
 | `ia` | 取指到 PROT_NONE 页 | `el0_ia`（`…9af8`） | x21=ESR（如 `0x82000007`）、x22=FAR（用户地址）、x20=`current` |
 | `undef` | `.inst 0` | `el0_undef`（`…9fd8`） | x9=跳转表 `0xffffffc081a5b544`、x10=thunk `+0x70`、x21=`current` |
@@ -45,13 +48,14 @@ PMI 在 handler 的 `local_daif_restore(DAIF_PROCCTX)` 处交付：样本
 | `pc` | `br` 到 addr+2 | `el0_pc`（`…9f14`） | x10=thunk `+0xa0`、x20=`current`（x9 被中间调用改写） |
 | `wp` | 用户写 watchpoint | `el0_watchpt`（`…a3dc`） | x3=`&pt_regs`、x8=`current`、x10=`write_wb_reg+0x280`（text）、x22=`current` |
 | `bp` | 用户执行断点 | `el0_breakpt`（`…a218`） | x3=`&pt_regs`、x8=`current`、x10=`write_wb_reg+0x10c`（text）、x20=`current` |
-| `sve` | `nanosleep` 清 TIF_SVE 后 `ptrue` | `el0_sve_acc`（`…9c44`） | x9=跳转表、x10=thunk `+0x58`、x21=`current` |
+| `sve` | 同 CPU futex 乒乓清 TIF_SVE 后 `ptrue` | `el0_sve_acc`（`…9c44`） | x9=跳转表、x10=thunk `+0x58`、x21=`current` |
 | `sme` | fork 子进程（清 TIF_SME）后 `smstart` | `el0_sme_acc`（`…9cc8`） | x9=跳转表、x10=thunk `+0x124`、x21=`current` |
 
 **通用集合**（所有 EL0 sync 站点共有）：x18=`init_shadow_call_stack+slide`
 （`0xffffffd956cfe240`，本机 `CONFIG_DYNAMIC_SCS=y` 但动态 SCS 未启用）、x19=`&pt_regs`
 （vmalloc 内核栈）、`current`（x20/x21/x22/x28 之一或两个，线性映射 slab 指针）、
-x29/sp=内核栈指针、x30=handler+0x34。多数站点保留 x9（EL0 sync 跳转表基址
+x29/sp=内核栈指针、x30=各 handler 的返回地址（多数为 `handler+0x34`，见表格）。
+多数站点保留 x9（EL0 sync 跳转表基址
 `0xffffffc081a5b544`，.rodata）与 x10（thunk，text）。
 
 `wp`/`bp` 还会出现 `el0_softstp+0x6c`（x30=`0xffffffc08136a300`）样本，r9 为 rodata

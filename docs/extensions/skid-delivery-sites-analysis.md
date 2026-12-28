@@ -31,7 +31,10 @@ ffffffc0800c10b0 <local_daif_restore>:
 
 `el0t_64_sync_handler`（`0xffffffc081369848`）用跳转表（`x9 =
 0xffffffc081a5b544`）分发到各 thunk（`bti j`，`x10` 指向 thunk，即
-`el0t_64_sync_handler+…`），thunk `bl handler`，故 `x30 = handler+0x34`：
+`el0t_64_sync_handler+…`），thunk `bl handler`。`x30` 是各 handler 内
+`bl local_daif_restore` 的返回地址，并非固定 `handler+0x34`：
+`svc`/`undef`/`brk`/`sys`/`fpe`/`sp`/`sve`/`sme` 为 `+0x34`，
+`da`/`ia`/`pc`/`wp`/`bp` 分别为 `+0x38`/`+0x5c`/`+0x6c`/`+0x50`/`+0x74`。
 
 ```
 ffffffc081369848 <el0t_64_sync_handler>:
@@ -114,7 +117,8 @@ __el0_irq_handler_common+0x18 ← el0t_64_irq_handler+0x10 ← el0t_64_irq+0x1c4
 | x12 | `active_softirqs`（link `0xffffffc082699a38`，per-cpu） |
 | x13 | `softirq_vec`（link `0xffffffc0826e70c0`） |
 | x21 | `irq_stat`（link `0xffffffc0826be0c0`，per-cpu） |
-| x29 / sp | IRQ 栈帧指针 / 栈指针（`0xffffffc080004000 + cpu*0x8000 - 0x80`） |
+| x29 | IRQ 栈帧（`top - 0x70`，实测 `…3f90`） |
+| sp | 栈指针（`top - 0x80`，实测 `…3f80`） |
 | x30 | `__do_softirq+0x84` |
 
 ### 3.2 `exit_to_user_mode_loop+0x5c`（link `0xffffffc0800c1610`）
@@ -190,8 +194,9 @@ el0t_64_sync+0x1c4`，即外层是 EL0 sync 处理中被 timer IRQ 打断）。
 
 ### 5.1 per-CPU 基址与 CPU 编号
 
-- 从 `svc` 站点：`per_cpu_base = x8 - 0x1b8`（`this_cpu_vector` 位于
-  `__per_cpu_start`，link `0xffffffc082696000`，偏移 0x1b8）。
+- 从 `svc` 站点：`per_cpu_base = x8 - 0x1b8`（`x8` 指向 per-CPU
+  `fpsimd_last_state`，link `0xffffffc0826961b8`，即 `__per_cpu_start`
+  `0xffffffc082696000` + 0x1b8）。
 - 从 `softirq` 站点：`per_cpu_base = (0xffffffc082696000 + slide) + TPIDR_EL1`。
 - 两者逐位一致（同 CPU 交叉验证，`evidence/skid_percpu_crosscheck.log`）：
   cpu0 `x8=0xffffff8bed6601b8` ↔ `TPIDR_EL1=0xffffffb2969ca000`，基址均

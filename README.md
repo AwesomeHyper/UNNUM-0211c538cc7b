@@ -50,7 +50,7 @@ The fix drops `PERF_SAMPLE_IP` (returns 0) and `PERF_SAMPLE_REGS_INTR`
 | x19 | `&pt_regs` | vmap stack address, per task |
 | x20 / x28 | `current` task_struct | slab/direct-map pointer |
 | x29 / x31 | `pt_regs - 0x30` | kernel stack frame (`el0_svc` SP) |
-| x8 | `this_cpu_vector+0x1b8+per_cpu_offset` | per-CPU base (`this_cpu_vector` link `0xffffffc082696000`); 7 distinct values with 0x34000 stride |
+| x8 | `fpsimd_last_state+per_cpu_offset` (`__per_cpu_start`+0x1b8) | per-CPU pointer; `x8 - 0x1b8` is the per-CPU base; 7 distinct values with 0x34000 stride |
 | other | 0 or non-kernel | entry zeroes x0..x29; `mov x0, xzr` before the call |
 
 ## Probe and speed
