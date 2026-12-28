@@ -1,0 +1,6 @@
+== futex ping-pong (TIF_SVE clear per iteration)
+cpu=6 n=1000 total=5157136 ns avg=5157 ns ptrue_avg=212 ns traps=989/1000
+== nanosleep 1us + ptrue (default timer slack 50us)
+sleep=1000 ns n=500 total=34367760 ns avg=68735 ns ptrue_avg=317 ns traps=116/500
+== nanosleep 1us + ptrue (timer slack 1ns)
+sleep=1000 ns n=500 total=3620157 ns avg=7240 ns ptrue_avg=19 ns traps=4/500

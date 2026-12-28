@@ -1,0 +1,13 @@
+=== cpu=0 svc
+SKID_EXC mode=svc period=1000 iters=1 samples=6 latency_us=18 slide=0x18d4600000 x30_link=0xffffffc0813699ac
+  regs: x3=0x0 x8=0xffffff8bed6601b8 x9=0x1 x10=0xffffffd9559698c4 x18=0xffffffd956cfe240 x19=0xffffffc0e629bec0 x20=0xffffff80cfa83d80 x21=0xffffffff x22=0x72e910d7e4 x28=0xffffff80cfa83d80 x29=0xffffffc0e629be90 x30=0xffffffd9559699ac sp=0xffffffc0e629be90 pc=0xffffffd9546c10bc
+  derived: per_cpu_base=0xffffff8bed660000 per_cpu_offset=0xffffffb2969ca000
+=== cpu=0 softirq
+SKID_KERN site=softirq latency_us=381471 slide=0x18d4600000 tpidr_el1=0xffffffb2969ca000 per_cpu_base=0xffffff8bed660000 current=0xffffff89489e1480 irq_stack=0xffffffc080003f80 irq_stack_frame=0xffffffc080003f90 active_softirqs=0xffffffd956c99a38 softirq_vec=0xffffffd956ce70c0 irq_stat=0xffffffd956cbe0c0 current_plus_0x1280=0xffffff89489e2700
+SKID_KERN_DONE site=softirq period=500 iters=18816 sleep_ns=2000
+=== cpu=3 svc
+SKID_EXC mode=svc period=1000 iters=9 samples=5 latency_us=21 slide=0x18d4600000 x30_link=0xffffffc0813699ac
+  regs: x3=0x0 x8=0xffffff8bed6fc1b8 x9=0x1 x10=0xffffffd9559698c4 x18=0xffffffd956cfe240 x19=0xffffffc0e5cf3ec0 x20=0xffffff8948abbd80 x21=0xffffffff x22=0x70360f47e4 x28=0xffffff8948abbd80 x29=0xffffffc0e5cf3e90 x30=0xffffffd9559699ac sp=0xffffffc0e5cf3e90 pc=0xffffffd9546c10bc
+  derived: per_cpu_base=0xffffff8bed6fc000 per_cpu_offset=0xffffffb296a66000
+=== cpu=3 softirq
+SKID_KERN site=softirq latency_us=3322210 slide=0x18d4600000 tpidr_el1=0xffffffb296a66000 per_cpu_base=0xffffff8bed6fc000 current=0xffffff8bdefd3d80 irq_stack=0xffffffc08001bf80 irq_stack_frame=0xffffffc08001bf90 active_softirqs=0xffffffd956c99a38 softirq_vec=0xffffffd956ce70c0 irq_stat=0xffffffd956cbe0c0 current_plus_0x1280=0xffffff8bdefd5000
